@@ -483,6 +483,7 @@ img{display:block;max-width:100%;height:auto}
             <span>Mulai Petualangan</span>
           </button>
           <p class="font-mono text-mono-sm text-dark-on-surface-variant/85 gold-glow" id="home-hint">Ketuk untuk memilih map pertama</p>
+          <button type="button" id="reset-link" hidden data-go="home" data-reset class="font-mono text-mono-sm text-gold-bright/90 gold-glow" style="text-decoration:underline;padding:6px 10px">Ulangi dari awal</button>
         </footer>
       </section>
 
@@ -941,6 +942,7 @@ img{display:block;max-width:100%;height:auto}
   /* ---------- Home ---------- */
   function refreshHome() {
     var t = total();
+    var rl = $('reset-link'); if (rl) rl.hidden = t === 0;
     $('home-hint').textContent = t === 0 ? 'Nyalakan suara ya, ada musik Natalnya' : 'Progresmu tersimpan: ' + t + '/9 kejutan';
   }
 
@@ -1370,3 +1372,9 @@ img{display:block;max-width:100%;height:auto}
 })();
 </script>
 </body></html>
+
+
+
+
+
+
